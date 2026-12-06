@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temidayo Folorunsho — Senior Java &amp; Full-Stack Engineer, Payments</title>
+<meta name="description" content="Senior Java and full-stack engineer building payments, ledgers, reconciliation and financial-crime controls. Founder &amp; CTO of FundNaija.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1b2d; --ink-2: #3b4a5e; --ink-3: #6b7a8f;
+    --paper: #fbfaf7; --card: #ffffff; --line: #e4e1da;
+    --accent: #1f6f5c; --accent-soft: #e4f1ec; --navy: #1F3A5F;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans);
+         font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(251,250,247,.92);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  nav .mark { font-family: var(--mono); font-weight: 500; color: var(--ink); font-size: 15px; }
+  nav .links a { color: var(--ink-2); margin-left: 22px; font-size: 15px; }
+
+  /* hero */
+  header.hero { padding: 88px 0 56px; }
+  .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--accent);
+             text-transform: uppercase; margin-bottom: 18px; }
+  h1 { font-size: clamp(36px, 5.5vw, 58px); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 22px;
+       font-weight: 700; max-width: 820px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { font-size: 19px; color: var(--ink-2); max-width: 700px; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+         border: 1px solid var(--ink); color: var(--ink); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:hover { text-decoration: none; opacity: .88; }
+  .avail { margin-top: 22px; font-size: 14px; color: var(--ink-3); }
+  .avail b { color: var(--ink-2); font-weight: 600; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line);
+           border-bottom: 1px solid var(--line); margin: 8px 0 0; }
+  .stat { padding: 26px 20px 24px 0; }
+  .stat + .stat { padding-left: 22px; border-left: 1px solid var(--line); }
+  .stat .n { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .stat .l { font-size: 14px; color: var(--ink-3); line-height: 1.4; }
+
+  section { padding: 72px 0 8px; }
+  h2 { font-size: 28px; letter-spacing: -0.015em; margin: 0 0 8px; }
+  .sub { color: var(--ink-3); margin: 0 0 34px; max-width: 680px; }
+
+  /* case studies */
+  .cases { display: grid; gap: 22px; }
+  .case { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 30px 32px; }
+  .case .tag { font-family: var(--mono); font-size: 12px; color: var(--ink-3); text-transform: uppercase;
+               letter-spacing: .05em; }
+  .case h3 { font-size: 22px; margin: 6px 0 14px; letter-spacing: -0.01em; }
+  .case .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 26px; }
+  .case h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent);
+             margin: 0 0 6px; }
+  .case p, .case ul { margin: 0; font-size: 15.5px; color: var(--ink-2); }
+  .case ul { padding-left: 18px; }
+  .case li { margin-bottom: 4px; }
+  .stack { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-family: var(--mono); font-size: 12.5px; background: #f2f0eb; color: var(--ink-2);
+          padding: 3px 9px; border-radius: 6px; }
+
+  /* principles */
+  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .pr { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+  .pr b { display: block; font-size: 17px; margin-bottom: 2px; }
+  .pr span { color: var(--ink-2); font-size: 15.5px; }
+  .code { margin-top: 28px; background: var(--ink); color: #d7e3f0; border-radius: 12px; padding: 22px 24px;
+          font-family: var(--mono); font-size: 13.5px; line-height: 1.7; overflow-x: auto; }
+  .code .c { color: #7f93ab; } .code .k { color: #8fd3b9; }
+
+  /* experience */
+  .xp { border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 20px 0;
+         border-bottom: 1px solid var(--line); }
+  .row .when { font-family: var(--mono); font-size: 13.5px; color: var(--ink-3); padding-top: 3px; }
+  .row b { font-size: 17px; }
+  .row .org { color: var(--ink-3); font-size: 15px; }
+  .row p { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 32px; }
+  .skills h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3);
+               margin: 0 0 8px; }
+
+  footer { margin-top: 80px; background: var(--ink); color: #c8d3e0; padding: 56px 0; }
+  footer h2 { color: #fff; }
+  footer a { color: #8fd3b9; }
+  footer .cta .btn { border-color: #c8d3e0; color: #fff; }
+  footer .cta .btn.primary { background: #fff; color: var(--ink); border-color: #fff; }
+  footer small { display: block; margin-top: 36px; color: #7f93ab; font-size: 13px; }
+
+  @media (max-width: 820px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .case .grid, .principles, .skills { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    nav .links a:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="mark">temidayo.folorunsho</span>
+    <span class="links">
+      <a href="#work">Work</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Senior Java &amp; Full-Stack Engineer · Payments &amp; Fintech</div>
+    <h1>I build software that moves money, and <em>prove it's correct</em>.</h1>
+    <p class="lede">Nine years building Java systems for banks, payments and fintech: ledgers, settlement, reconciliation, payment integrations and financial-crime controls. As founder and CTO of FundNaija, I designed, built and run a live fintech platform end to end, from Spring Boot backend to React and React Native apps.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn" href="https://github.com/temmytechguy">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/temmyfolly">LinkedIn</a>
+      <a class="btn" href="mailto:info@firegatetech.com">Email me</a>
+    </div>
+    <p class="avail"><b>Based in France</b> · open to full-time roles and relocation (Australia, Canada and beyond)</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="n">9+</div><div class="l">years building Java systems in banking &amp; payments</div></div>
+    <div class="stat"><div class="n">2,600+</div><div class="l">founders on FundNaija, live on web, iOS &amp; Android</div></div>
+    <div class="stat"><div class="n">460+</div><div class="l">database migrations shipped without data loss</div></div>
+    <div class="stat"><div class="n">800</div><div class="l">employees paid accurately per payroll cycle</div></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="sub">Each case covers the problem, what I built, and how I knew it was right.</p>
+
+    <div class="cases">
+
+      <article class="case">
+        <div class="tag">FundNaija · Founder &amp; CTO · 2025–present</div>
+        <h3>Tap2Pay and the money layer</h3>
+        <div class="grid">
+          <div><h4>Problem</h4><p>SMEs needed to collect payments, pay out and invoice inside the same platform that prepares them for funding, without the platform ever losing or duplicating money.</p></div>
+          <div><h4>What I built</h4><ul>
+            <li>Collections on dedicated virtual accounts and payouts</li>
+            <li>Double-entry financial hub with holds and four-eyes recovery</li>
+            <li>Invoicing with gap-free numbering</li>
+            <li>Paystack, Stripe and Paga integrations</li></ul></div>
+          <div><h4>How I proved it</h4><ul>
+            <li>Idempotent webhooks and replay-safe crediting: a replayed event is a no-op</li>
+            <li>Automated reconciliation sweeps against every provider</li>
+            <li>CI on every PR, canary releases with automatic rollback</li></ul></div>
+        </div>
+        <div class="stack"><span class="chip">Java 21</span><span class="chip">Spring Boot 3</span><span class="chip">PostgreSQL</span><span class="chip">Flyway</span><span class="chip">GCP</span><span class="chip">GitHub Actions</span></div>
+      </article>
+
+      <article class="case">
+        <div class="tag">FundNaija · Cross-border payments</div>
+        <h3>Dollar cards and USDT rails</h3>
+        <div class="grid">
+          <div><h4>Problem</h4><p>Nigerian SMEs need to pay international suppliers, tools and subscriptions in dollars, and to move value across borders quickly. Local naira cards and banking rails make both slow and unreliable.</p></div>
+          <div><h4>What I built</h4><ul>
+            <li>Virtual USD cards for businesses: issuance, funding and card lifecycle</li>
+            <li>USDT wallet with USDT-to-naira settlement</li>
+            <li>Integration with Bitnob for card and stablecoin rails</li></ul></div>
+          <div><h4>How I proved it</h4><ul>
+            <li>Card funding and every USDT conversion post through the same double-entry ledger, with holds</li>
+            <li>Idempotent provider webhooks and reconciliation sweeps against Bitnob</li>
+            <li>KYC and sanctions checks before any cross-border value moves</li></ul></div>
+        </div>
+        <div class="stack"><span class="chip">Card issuing</span><span class="chip">USDT / stablecoins</span><span class="chip">FX settlement</span><span class="chip">Bitnob</span><span class="chip">Java 21</span><span class="chip">Spring Boot 3</span></div>
+      </article>
+
+      <article class="case">
+        <div class="tag">FundNaija · Compliance in software</div>
+        <h3>Financial-crime controls</h3>
+        <div class="grid">
+          <div><h4>Problem</h4><p>A regulated fintech has to know who it's dealing with and show evidence for every decision, without making onboarding painful for honest users.</p></div>
+          <div><h4>What I built</h4><ul>
+            <li>KYC/KYB against BVN, NIN and CAC registries</li>
+            <li>Sanctions screening on OFAC, UK, EU and UN lists</li>
+            <li>Consent records and maker-checker approvals</li></ul></div>
+          <div><h4>How I proved it</h4><ul>
+            <li>Immutable audit logs for every decision</li>
+            <li>Deterministic scoring engines (DSCR, PD, LGD). AI handles language only, and a human approves high-stakes steps</li></ul></div>
+        </div>
+        <div class="stack"><span class="chip">KYC / KYB</span><span class="chip">AML screening</span><span class="chip">Audit trails</span><span class="chip">Dojah API</span></div>
+      </article>
+
+      <article class="case">
+        <div class="tag">FundNaija · Security incident response</div>
+        <h3>Anti-bot signup defence</h3>
+        <div class="grid">
+          <div><h4>Problem</h4><p>A coordinated bot campaign planted phishing links in signup name fields. The real targets were our own ops team, who saw those links in notification channels.</p></div>
+          <div><h4>What I built</h4><ul>
+            <li>Spring Boot pipeline: validation, Bucket4j rate limiting, honeypots, disposable-email blocking, reCAPTCHA v3</li>
+            <li>Fraud scoring with allow, manual review and block outcomes, plus an admin review queue</li></ul></div>
+          <div><h4>How I proved it</h4><ul>
+            <li>Fake-success responses, so bots never learn which signal caught them</li>
+            <li>URLs defanged and HTML-escaped in every surface: email, admin panel, Slack alerts</li></ul></div>
+        </div>
+        <div class="stack"><span class="chip">Spring Security</span><span class="chip">Bucket4j</span><span class="chip">Caffeine</span><span class="chip">Fraud scoring</span></div>
+      </article>
+
+      <article class="case">
+        <div class="tag">Linday Group · Java Backend Engineer · 2022–2023</div>
+        <h3>Payroll and shift services at peak load</h3>
+        <div class="grid">
+          <div><h4>Problem</h4><p>Banking and corporate clients needed every employee paid correctly each cycle, and the system was bottlenecked at peak cycle load.</p></div>
+          <div><h4>What I built</h4><ul>
+            <li>Payroll and shift services paying 800 employees per cycle</li>
+            <li>Event-driven processing on AWS Kinesis and SQS</li>
+            <li>OAuth2 and JWT security for employee and financial data</li></ul></div>
+          <div><h4>Outcome</h4><ul>
+            <li>Payroll reliability improved by 35%</li>
+            <li>Production defects down 20%; reporting errors down 30% with finance, HR and compliance</li></ul></div>
+        </div>
+        <div class="stack"><span class="chip">Java</span><span class="chip">AWS Kinesis</span><span class="chip">SQS</span><span class="chip">JUnit</span><span class="chip">Selenium</span></div>
+      </article>
+
+      <article class="case">
+        <div class="tag">Slem Technologies &amp; SIDMACH · 2016–2021</div>
+        <h3>Banking integrations without double posting</h3>
+        <div class="grid">
+          <div><h4>Problem</h4><p>Bank transactions and national exam fee collections where a duplicate or failed bank notification could double-charge someone or leave an orphaned record.</p></div>
+          <div><h4>What I built</h4><ul>
+            <li>Account, ledger, fee, settlement and reconciliation services</li>
+            <li>WAEC and JAMB registration connected to collecting banks (Zenith, Wema, Stanbic IBTC)</li>
+            <li>A monolith migrated to microservices</li></ul></div>
+          <div><h4>How I proved it</h4><ul>
+            <li>ACID transactions, optimistic locking, idempotent retries</li>
+            <li>Concurrency and regression tests in JUnit and Cucumber</li></ul></div>
+        </div>
+        <div class="stack"><span class="chip">Java</span><span class="chip">Concurrency</span><span class="chip">REST</span><span class="chip">Microservices</span><span class="chip">Cucumber</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <h2>How I think about correctness</h2>
+    <p class="sub">In payments, the happy path is the easy part. Correctness depends on how you handle retries, timeouts and duplicates.</p>
+    <div class="principles">
+      <div class="pr"><b>Money is never created or lost.</b><span>Double-entry everywhere. Balances are derived from the ledger, amounts are integer minor units, and nothing is ever stored as a float.</span></div>
+      <div class="pr"><b>Every external event lands exactly once.</b><span>Idempotency keys on provider references, with the ledger write and the dedupe record in one transaction.</span></div>
+      <div class="pr"><b>History is never edited.</b><span>Refunds, reversals and corrections are new linked records. Closed periods are never reopened.</span></div>
+      <div class="pr"><b>Reconciliation is the proof.</b><span>Tests show intent; reconciliation against the provider shows the truth. Every break alerts and is reviewed.</span></div>
+    </div>
+    <div class="code"><span class="c">// my rule for AI tooling on money code</span>
+<span class="k">AI</span> drafts → <span class="k">I</span> write the invariants first → <span class="k">I</span> review every line that moves a balance
+<span class="c">// ledger sums to zero · replay(event, n) == one effect · balance never goes negative</span></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">Full CV available on request.</p>
+    <div class="xp">
+      <div class="row"><div class="when">2025 — now</div><div><b>Founder &amp; CTO</b> <span class="org">· Fire Gate Technologies / FundNaija, Lagos (remote)</span><p>Designed, built and run FundNaija: SME funding readiness, merchant payments and finance tools on web, iOS and Android.</p></div></div>
+      <div class="row"><div class="when">2023 — 2024</div><div><b>Backend Software Engineer, DevOps</b> <span class="org">· Galore.club (remote)</span><p>Automated GitHub Actions pipelines that cut deployment time by 40%, plus Docker and ELK monitoring on AWS.</p></div></div>
+      <div class="row"><div class="when">2023</div><div><b>Java Application Developer &amp; DevOps</b> <span class="org">· Netceler, Valence, France</span><p>Java 8 production support, a Py4J bridge to Python and MATLAB, and Prometheus and Grafana supervision.</p></div></div>
+      <div class="row"><div class="when">2022 — 2023</div><div><b>Java Backend Engineer, Payroll Systems</b> <span class="org">· Linday Group (remote, Europe)</span><p>Event-driven payroll and shift services on AWS Kinesis and SQS.</p></div></div>
+      <div class="row"><div class="when">2019 — 2021</div><div><b>Java Integration Engineer, Banking Systems</b> <span class="org">· Slem Technologies, Lagos</span><p>Account lifecycle, ledgers, settlement and reconciliation services.</p></div></div>
+      <div class="row"><div class="when">2016 — 2019</div><div><b>Java Developer, Payment Integration</b> <span class="org">· SIDMACH Technologies, Lagos</span><p>National exam fee collection integrated with collecting banks.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Toolbox</h2>
+    <p class="sub">BSc Computer Science, First Class Honours · AWS Certified Solutions Architect – Associate</p>
+    <div class="skills">
+      <div><h4>Backend</h4><div class="stack" style="margin:0"><span class="chip">Java 8–21</span><span class="chip">Spring Boot 3</span><span class="chip">Spring Security</span><span class="chip">JPA / Hibernate</span><span class="chip">REST</span><span class="chip">Microservices</span><span class="chip">Concurrency</span></div></div>
+      <div><h4>Fintech</h4><div class="stack" style="margin:0"><span class="chip">Double-entry ledgers</span><span class="chip">Reconciliation</span><span class="chip">Idempotency</span><span class="chip">Virtual accounts</span><span class="chip">Card issuing</span><span class="chip">USDT settlement</span><span class="chip">Payouts</span><span class="chip">KYC / AML</span></div></div>
+      <div><h4>Data</h4><div class="stack" style="margin:0"><span class="chip">PostgreSQL</span><span class="chip">Flyway</span><span class="chip">MySQL</span><span class="chip">Oracle</span><span class="chip">Redis</span><span class="chip">Kafka</span><span class="chip">Kinesis / SQS</span></div></div>
+      <div><h4>Frontend</h4><div class="stack" style="margin:0"><span class="chip">React 18</span><span class="chip">TypeScript</span><span class="chip">React Native</span></div></div>
+      <div><h4>Cloud &amp; DevOps</h4><div class="stack" style="margin:0"><span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Canary releases</span></div></div>
+      <div><h4>Quality</h4><div class="stack" style="margin:0"><span class="chip">JUnit 5</span><span class="chip">Playwright</span><span class="chip">Cucumber</span><span class="chip">Mutation testing</span><span class="chip">Sentry</span><span class="chip">Prometheus / Grafana</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm looking for a senior Java or full-stack role on a payments, banking or fintech platform. I'm happy to relocate.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:info@firegatetech.com">info@firegatetech.com</a>
+      <a class="btn" href="https://linkedin.com/in/temmyfolly">LinkedIn</a>
+      <a class="btn" href="https://github.com/temmytechguy">GitHub</a>
+      <a class="btn" href="https://app.fundnaija.com">FundNaija (live)</a>
+    </div>
+    <small>English (native) · French (B2) · Yoruba (native) · © 2026 Temidayo Folorunsho</small>
+  </div>
+</footer>
+
+</body>
+</html>
