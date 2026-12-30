@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When AI hid the wrong grants — Temidayo Folorunsho</title>
+<meta name="description" content="A case study from FundNaija: using AI to clean up a funding list, what it got wrong, and why a person still has the last word.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1b2d; --ink-2: #3b4a5e; --ink-3: #6b7a8f;
+    --paper: #fbfaf7; --card: #ffffff; --line: #e4e1da;
+    --accent: #1f6f5c; --accent-soft: #e4f1ec; --navy: #1F3A5F;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans);
+         font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(251,250,247,.92);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  nav .mark { font-family: var(--mono); font-weight: 500; color: var(--ink); font-size: 15px; }
+  nav .links a { color: var(--ink-2); margin-left: 22px; font-size: 15px; }
+
+  /* hero */
+  header.hero { padding: 88px 0 56px; }
+  .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--accent);
+             text-transform: uppercase; margin-bottom: 18px; }
+  h1 { font-size: clamp(36px, 5.5vw, 58px); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 22px;
+       font-weight: 700; max-width: 820px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { font-size: 19px; color: var(--ink-2); max-width: 700px; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+         border: 1px solid var(--ink); color: var(--ink); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:hover { text-decoration: none; opacity: .88; }
+  .avail { margin-top: 22px; font-size: 14px; color: var(--ink-3); }
+  .avail b { color: var(--ink-2); font-weight: 600; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line);
+           border-bottom: 1px solid var(--line); margin: 8px 0 0; }
+  .stat { padding: 26px 20px 24px 0; }
+  .stat + .stat { padding-left: 22px; border-left: 1px solid var(--line); }
+  .stat .n { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .stat .l { font-size: 14px; color: var(--ink-3); line-height: 1.4; }
+
+  section { padding: 72px 0 8px; }
+  h2 { font-size: 28px; letter-spacing: -0.015em; margin: 0 0 8px; }
+  .sub { color: var(--ink-3); margin: 0 0 34px; max-width: 680px; }
+
+  /* case studies */
+  .cases { display: grid; gap: 22px; }
+  .case { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 30px 32px; }
+  .case .tag { font-family: var(--mono); font-size: 12px; color: var(--ink-3); text-transform: uppercase;
+               letter-spacing: .05em; }
+  .case h3 { font-size: 22px; margin: 6px 0 14px; letter-spacing: -0.01em; }
+  .case .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 26px; }
+  .case h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent);
+             margin: 0 0 6px; }
+  .case p, .case ul { margin: 0; font-size: 15.5px; color: var(--ink-2); }
+  .case ul { padding-left: 18px; }
+  .case li { margin-bottom: 4px; }
+  .stack { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-family: var(--mono); font-size: 12.5px; background: #f2f0eb; color: var(--ink-2);
+          padding: 3px 9px; border-radius: 6px; }
+
+  /* principles */
+  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .pr { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+  .pr b { display: block; font-size: 17px; margin-bottom: 2px; }
+  .pr span { color: var(--ink-2); font-size: 15.5px; }
+  .code { margin-top: 28px; background: var(--ink); color: #d7e3f0; border-radius: 12px; padding: 22px 24px;
+          font-family: var(--mono); font-size: 13.5px; line-height: 1.7; overflow-x: auto; white-space: pre-wrap; }
+  .code .c { color: #7f93ab; } .code .k { color: #8fd3b9; }
+
+  /* experience */
+  .xp { border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 20px 0;
+         border-bottom: 1px solid var(--line); }
+  .row .when { font-family: var(--mono); font-size: 13.5px; color: var(--ink-3); padding-top: 3px; }
+  .row b { font-size: 17px; }
+  .row .org { color: var(--ink-3); font-size: 15px; }
+  .row p { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 32px; }
+  .skills h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3);
+               margin: 0 0 8px; }
+
+  footer { margin-top: 80px; background: var(--ink); color: #c8d3e0; padding: 56px 0; }
+  footer h2 { color: #fff; }
+  footer a { color: #8fd3b9; }
+  footer .cta .btn { border-color: #c8d3e0; color: #fff; }
+  footer .cta .btn.primary { background: #fff; color: var(--ink); border-color: #fff; }
+  footer small { display: block; margin-top: 36px; color: #7f93ab; font-size: 13px; }
+
+  @media (max-width: 820px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .case .grid, .principles, .skills { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    nav .links a:not(:last-child) { display: none; }
+  }
+
+  article.post { max-width: 700px; padding: 64px 0 0; }
+  article.post h1 { font-size: clamp(32px, 5vw, 46px); }
+  article.post h2 { font-size: 23px; margin: 38px 0 8px; }
+  article.post p, article.post li { color: var(--ink-2); }
+  .note { font-size: 14.5px; border-left: 3px solid var(--accent); padding-left: 16px; }
+  table { border-collapse: collapse; width: 100%; margin: 18px 0; font-size: 15.5px; }
+  th, td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); }
+  td + td, th + th { text-align: right; padding-right: 0; }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="mark" href="../index.html">temidayo.folorunsho</a><span class="links"><a href="../index.html#work">Work</a><a href="../index.html#writing">Writing</a></span></div></nav>
+<div class="wrap"><article class="post">
+<div class="eyebrow">Case study · December 2026</div>
+<h1>When AI hid the wrong grants</h1>
+<p class="lede">I used AI to clean up a funding list. It was fast and cheap, and it did what we told it to. The rule was wrong.</p>
+<h2>The problem</h2>
+<p>FundNaija shows African entrepreneurs grants and loans they can apply for. Over time the list filled with things that were not business funding, such as student prizes and training courses. A founder could lose days applying for money their business could never get.</p>
+<h2>What I tried</h2>
+<p>I used AI to read each programme and answer one question: does this give money to a business? With its help, I hid more than 100 programmes.</p>
+<h2>What went wrong</h2>
+<p>Our rule said "businesses only". So grants for NGOs went too, even though NGOs use FundNaija and need funding. The AI had not misread anything. It had followed a bad rule very well.</p>
+<p>I put three programmes back and changed the rule: <strong>keep it if the money goes to a business or a registered organisation. Remove it if it is only for individuals.</strong> A photographer with a registered business name is a business. What matters is what the money is for.</p>
+<h2>Testing before trusting</h2>
+<p>Next, I tested an automatic check that wrote down its answers and changed nothing. It read 1,145 programmes for $0.59. In the first test it said yes to some government registration pages, so we tightened the rule and ran it again. These are the results for the programmes our users could see:</p>
+<table><tr><th>Answer</th><th>First test</th><th>Second test</th></tr>
+<tr><td>Yes, keep it</td><td>256</td><td>241</td></tr><tr><td>No, remove it</td><td>14</td><td>21</td></tr>
+<tr><td>Not sure</td><td>16</td><td>24</td></tr><tr><td>Two entries, different answers</td><td>1</td><td>1</td></tr></table>
+<p>Across all 1,145 programmes, 170 answers changed between the two tests. Some changed because the rule changed. Others were the AI answering differently the second time. And several of the 24 "not sure" programmes looked like real business funding.</p>
+<h2>Where a person stays in charge</h2>
+<ul><li>A person decides every "not sure".</li><li>The automatic check stays off until I have read its results.</li><li>Programmes are hidden, not erased, so a mistake can be undone.</li></ul>
+<h2>What I took from it</h2>
+<p>A wrongly hidden grant makes no noise. Nobody complains about an opportunity they never saw. So before I let AI decide something, I ask: if it is wrong, who would notice? If the answer is "nobody", a person needs to look.</p>
+<p class="note">Written with Claude from FundNaija's project records. The decisions described are mine.</p>
+<p><a href="../index.html">← Back to my work</a></p>
+</article></div>
+<footer><div class="wrap"><small style="margin:0">© 2026 Temidayo Folorunsho · <a href="mailto:info@firegatetech.com">info@firegatetech.com</a></small></div></footer>
+</body>
+</html>
